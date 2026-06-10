@@ -1,0 +1,60 @@
+@model GerenciamentoAlunos.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastro de Aluno";
+}
+
+<h2>Cadastro de Aluno</h2>
+
+<!-- Mensagem de Sucesso -->
+@if (ViewBag.MensagemSucesso != null)
+{
+    <div style="color: green; font-weight: bold; margin-bottom: 15px;">
+        @ViewBag.MensagemSucesso
+    </div>
+    <br />
+}
+
+<!-- Formulário com quebras de linha explícitas para separar tudo -->
+<form asp-action="Cadastrar" method="post">
+    
+    <label asp-for="Nome">Nome Completo</label>
+    <br />
+    <input asp-for="Nome" size="40" />
+    <br />
+    <span asp-validation-for="Nome" style="color: red;"></span>
+    <br /><br />
+
+    <label asp-for="Email">E-mail</label>
+    <br />
+    <input asp-for="Email" size="40" />
+    <br />
+    <span asp-validation-for="Email" style="color: red;"></span>
+    <br /><br />
+
+    <label asp-for="RA">RA (Registro Acadêmico)</label>
+    <br />
+    <input asp-for="RA" size="20" />
+    <br />
+    <span asp-validation-for="RA" style="color: red;"></span>
+    <br /><br />
+
+    <label asp-for="Curso">Curso</label>
+    <br />
+    <input asp-for="Curso" size="40" />
+    <br />
+    <span asp-validation-for="Curso" style="color: red;"></span>
+    <br /><br />
+
+    <label asp-for="DataNascimento">Data de Nascimento</label>
+    <br />
+    <input asp-for="DataNascimento" type="date" />
+    <br />
+    <span asp-validation-for="DataNascimento" style="color: red;"></span>
+    <br /><br />
+
+    <button type="submit" style="font-weight: bold; padding: 5px 15px;">
+        Cadastrar Aluno
+    </button>
+
+</form>
